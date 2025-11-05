@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebDesign Pro - Galería</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header con navegación fija -->
+    <header id="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <!-- Logo -->
+                <div class="logo">
+                    <h1><i class="fas fa-code"></i> WebDesign Pro</h1>
+                </div>
+                
+                <!-- Menú de navegación -->
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="galeria.html" class="nav-link active">Galería</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="presupuesto.html" class="nav-link">Presupuesto</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="contacto.html" class="nav-link">Contacto</a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Contenido principal -->
+    <main>
+        <!-- Sección Hero -->
+        <section id="hero" class="hero-section-small">
+            <div class="container">
+                <div class="hero-content">
+                    <h2>Galería de Proyectos</h2>
+                    <p>Descubre algunos de nuestros trabajos más destacados</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Galería -->
+        <section id="galeria" class="gallery-section">
+            <div class="container">
+                <!-- Filtros de categoría -->
+                <div class="gallery-filters">
+                    <button class="filter-btn active" data-filter="all">Todos</button>
+                    <button class="filter-btn" data-filter="web">Sitios Web</button>
+                    <button class="filter-btn" data-filter="ecommerce">E-commerce</button>
+                    <button class="filter-btn" data-filter="mobile">Apps Móviles</button>
+                </div>
+
+                <!-- Grid de la galería -->
+                <div class="gallery-grid" id="gallery-grid">
+                    <!-- Proyecto 1 -->
+                    <div class="gallery-item" data-category="web">
+                        <div class="gallery-image">
+                            <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=400&h=250&fit=crop&q=80" alt="Restaurante El Buen Sabor">
+                        </div>
+                        <div class="gallery-overlay">
+                            <div class="gallery-content">
+                                <h3>Restaurante El Buen Sabor</h3>
+                                <p>Página web sencilla para restaurante local con menú y contacto</p>
+                                <div class="gallery-buttons">
+                                    <button class="btn-view" onclick="openModal('modal1')">
+                                        <i class="fas fa-eye"></i> Ver
+                                    </button>
+                                    <button class="btn-link">
+                                        <i class="fas fa-external-link-alt"></i> Visitar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Proyecto 2 -->
+                    <div class="gallery-item" data-category="ecommerce">
+                        <div class="gallery-image">
+                            <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400&h=250&fit=crop&q=80" alt="Tienda de Ropa Casual">
+                        </div>
+                        <div class="gallery-overlay">
+                            <div class="gallery-content">
+                                <h3>Tienda de Ropa Casual</h3>
+                                <p>E-commerce básico para venta de ropa con carrito de compras</p>
+                                <div class="gallery-buttons">
+                                    <button class="btn-view" onclick="openModal('modal2')">
+                                        <i class="fas fa-eye"></i> Ver
+                                    </button>
+                                    <button class="btn-link">
+                                        <i class="fas fa-external-link-alt"></i> Visitar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Proyecto 3 -->
+                    <div class="gallery-item" data-category="web">
+                        <div class="gallery-image">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=250&fit=crop&q=80" alt="Centro Médico San José">
+                        </div>
+                        <div class="gallery-overlay">
+                            <div class="gallery-content">
+                                <h3>Centro Médico San José</h3>
+                                <p>Sitio web informativo con servicios médicos y citas online</p>
+                                <div class="gallery-buttons">
+                                    <button class="btn-view" onclick="openModal('modal3')">
+                                        <i class="fas fa-eye"></i> Ver
+                                    </button>
+                                    <button class="btn-link">
+                                        <i class="fas fa-external-link-alt"></i> Visitar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Proyecto 4 -->
+                    <div class="gallery-item" data-category="mobile">
+                        <div class="gallery-image">
+                            <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=400&h=250&fit=crop&q=80" alt="App Lista de Tareas">
+                        </div>
+                        <div class="gallery-overlay">
+                            <div class="gallery-content">
+                                <h3>App Lista de Tareas</h3>
+                                <p>Aplicación web simple para gestionar tareas diarias</p>
+                                <div class="gallery-buttons">
+                                    <button class="btn-view" onclick="openModal('modal4')">
+                                        <i class="fas fa-eye"></i> Ver
+                                    </button>
+                                    <button class="btn-link">
+                                        <i class="fas fa-external-link-alt"></i> Visitar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Proyecto 5 -->
+                    <div class="gallery-item" data-category="web">
+                        <div class="gallery-image">
+                            <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=400&h=250&fit=crop&q=80" alt="Escuela Primaria Los Olivos">
+                        </div>
+                        <div class="gallery-overlay">
+                            <div class="gallery-content">
+                                <h3>Escuela Primaria Los Olivos</h3>
+                                <p>Portal web educativo con información para padres y alumnos</p>
+                                <div class="gallery-buttons">
+                                    <button class="btn-view" onclick="openModal('modal5')">
+                                        <i class="fas fa-eye"></i> Ver
+                                    </button>
+                                    <button class="btn-link">
+                                        <i class="fas fa-external-link-alt"></i> Visitar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Proyecto 6 -->
+                    <div class="gallery-item" data-category="ecommerce">
+                        <div class="gallery-image">
+                            <img src="https://images.unsplash.com/photo-1481487196290-c152efe083f5?w=400&h=250&fit=crop&q=80" alt="Librería Online Bookstore">
+                        </div>
+                        <div class="gallery-overlay">
+                            <div class="gallery-content">
+                                <h3>Librería Online Bookstore</h3>
+                                <p>Tienda virtual de libros con búsqueda y categorías</p>
+                                <div class="gallery-buttons">
+                                    <button class="btn-view" onclick="openModal('modal6')">
+                                        <i class="fas fa-eye"></i> Ver
+                                    </button>
+                                    <button class="btn-link">
+                                        <i class="fas fa-external-link-alt"></i> Visitar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modales para vista detallada -->
+    <div id="modal1" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('modal1')">&times;</span>
+            <h3>Restaurante El Buen Sabor</h3>
+            <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=600&h=300&fit=crop&q=80" alt="Restaurante El Buen Sabor" style="width:100%; height:300px; object-fit:cover; border-radius:8px;">
+            <p>Página web sencilla desarrollada para un restaurante familiar local. Incluye menú digital, información de contacto, horarios y galería de platos.</p>
+            <p><strong>Características:</strong> Diseño responsive, menú interactivo, formulario de reservas</p>
+            <p><strong>Tecnologías:</strong> HTML5, CSS3, JavaScript básico</p>
+            <p><strong>Tiempo de desarrollo:</strong> 2 semanas</p>
+        </div>
+    </div>
+
+    <div id="modal2" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('modal2')">&times;</span>
+            <h3>Tienda de Ropa Casual</h3>
+            <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600&h=300&fit=crop&q=80" alt="Tienda de Ropa" style="width:100%; height:300px; object-fit:cover; border-radius:8px;">
+            <p>E-commerce básico para una tienda de ropa juvenil. Permite navegar por productos, añadir al carrito y realizar compras simples.</p>
+            <p><strong>Características:</strong> Catálogo de productos, carrito de compras, búsqueda por categorías</p>
+            <p><strong>Tecnologías:</strong> HTML5, CSS3, JavaScript, localStorage</p>
+            <p><strong>Tiempo de desarrollo:</strong> 3 semanas</p>
+        </div>
+    </div>
+
+    <div id="modal3" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('modal3')">&times;</span>
+            <h3>Centro Médico San José</h3>
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=300&fit=crop&q=80" alt="Centro Médico" style="width:100%; height:300px; object-fit:cover; border-radius:8px;">
+            <p>Sitio web informativo para centro médico con información de servicios, doctores y sistema de citas online básico.</p>
+            <p><strong>Características:</strong> Información de servicios, equipo médico, formulario de citas</p>
+            <p><strong>Tecnologías:</strong> HTML5, CSS3, JavaScript, formularios</p>
+            <p><strong>Tiempo de desarrollo:</strong> 2.5 semanas</p>
+        </div>
+    </div>
+
+    <div id="modal4" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('modal4')">&times;</span>
+            <h3>App Lista de Tareas</h3>
+            <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=600&h=300&fit=crop&q=80" alt="App de Tareas" style="width:100%; height:300px; object-fit:cover; border-radius:8px;">
+            <p>Aplicación web simple para gestionar tareas diarias. Permite crear, editar, marcar como completadas y eliminar tareas.</p>
+            <p><strong>Características:</strong> CRUD de tareas, persistencia local, interfaz intuitiva</p>
+            <p><strong>Tecnologías:</strong> HTML5, CSS3, JavaScript, localStorage</p>
+            <p><strong>Tiempo de desarrollo:</strong> 1.5 semanas</p>
+        </div>
+    </div>
+
+    <div id="modal5" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('modal5')">&times;</span>
+            <h3>Escuela Primaria Los Olivos</h3>
+            <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600&h=300&fit=crop&q=80" alt="Escuela" style="width:100%; height:300px; object-fit:cover; border-radius:8px;">
+            <p>Portal web educativo para escuela primaria con información para padres, calendario escolar y área de noticias.</p>
+            <p><strong>Características:</strong> Información institucional, calendario, galería de actividades</p>
+            <p><strong>Tecnologías:</strong> HTML5, CSS3, JavaScript básico</p>
+            <p><strong>Tiempo de desarrollo:</strong> 2 semanas</p>
+        </div>
+    </div>
+
+    <div id="modal6" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('modal6')">&times;</span>
+            <h3>Librería Online Bookstore</h3>
+            <img src="https://images.unsplash.com/photo-1481487196290-c152efe083f5?w=600&h=300&fit=crop&q=80" alt="Librería Online" style="width:100%; height:300px; object-fit:cover; border-radius:8px;">
+            <p>Tienda virtual de libros con sistema de búsqueda, categorías y carrito de compras para una librería independiente.</p>
+            <p><strong>Características:</strong> Búsqueda de libros, filtros por género, carrito de compras</p>
+            <p><strong>Tecnologías:</strong> HTML5, CSS3, JavaScript, JSON para datos</p>
+            <p><strong>Tiempo de desarrollo:</strong> 3 semanas</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>WebDesign Pro</h3>
+                    <p>Tu socio digital para el éxito online.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Calle Falsa 123, Madrid, España</p>
+                    <p><i class="fas fa-phone"></i> +34 900 123 456</p>
+                    <p><i class="fas fa-envelope"></i> info@webdesignpro.es</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Enlaces</h3>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="galeria.html">Galería</a></li>
+                        <li><a href="presupuesto.html">Presupuesto</a></li>
+                        <li><a href="contacto.html">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="#">Política de Privacidad</a></li>
+                        <li><a href="#">Términos de Uso</a></li>
+                        <li><a href="#">Aviso Legal</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 WebDesign Pro. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/gallery.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
