@@ -965,6 +965,11 @@ section h3 {
         gap: var(--spacing-md);
     }
     
+    .hero-section,
+    .hero-section-small {
+        margin-top: 75px;
+    }
+    
     .hero-content h2 {
         font-size: var(--font-size-xl);
     }
@@ -1017,7 +1022,8 @@ section h3 {
     
     .hero-section,
     .hero-section-small {
-        padding: 100px 0 60px;
+        padding: 80px 0 60px;
+        margin-top: 80px;
     }
     
     .nav-container {

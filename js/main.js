@@ -133,7 +133,7 @@ function displayNews(noticias) {
                 <div class="news-image">
                     <img src="${imageUrl}" alt="${noticia.titulo}" 
                          loading="lazy"
-                         onerror="this.src='https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=400&h=200&fit=crop&crop=center'"
+                         onerror="handleImageError(this)"
                          style="width:100%; height:200px; object-fit:cover; border-radius: 8px 8px 0 0;">
                 </div>
                 <div class="news-content">
@@ -301,10 +301,41 @@ function sanitizeHTML(str) {
     return temp.innerHTML;
 }
 
+/**
+ * Maneja errores de carga de imágenes
+ * @param {HTMLImageElement} img - Elemento imagen que falló
+ */
+function handleImageError(img) {
+    // Lista de imágenes de respaldo
+    const fallbackImages = [
+        'https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=400&h=200&fit=crop&crop=center',
+        'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=400&h=200&fit=crop&crop=center',
+        'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=400&h=200&fit=crop&crop=center'
+    ];
+    
+    // Evitar bucles infinitos
+    if (img.getAttribute('data-fallback-attempt')) {
+        // Si ya intentó con respaldo, usar color sólido
+        img.style.backgroundColor = '#3498db';
+        img.style.display = 'flex';
+        img.style.alignItems = 'center';
+        img.style.justifyContent = 'center';
+        img.alt = 'Imagen no disponible';
+        return;
+    }
+    
+    // Marcar que ya intentó con respaldo
+    img.setAttribute('data-fallback-attempt', 'true');
+    
+    // Usar primera imagen de respaldo
+    img.src = fallbackImages[0];
+}
+
 // Exportar funciones globales (para compatibilidad con otros scripts)
 window.WebDesignPro = {
     showToast,
     validateEmail,
     sanitizeHTML,
-    formatDate
+    formatDate,
+    handleImageError
 };
