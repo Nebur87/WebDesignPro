@@ -133,7 +133,7 @@ function displayNews(noticias) {
                 <div class="news-image">
                     <img src="${imageUrl}" alt="${noticia.titulo}" 
                          loading="lazy"
-                         onerror="this.src='https://via.placeholder.com/400x200/3498db/ffffff?text=${encodeURIComponent(noticia.titulo.substring(0, 15))}'"
+                         onerror="this.src='https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=400&h=200&fit=crop&crop=center'"
                          style="width:100%; height:200px; object-fit:cover; border-radius: 8px 8px 0 0;">
                 </div>
                 <div class="news-content">
