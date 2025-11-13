@@ -10,10 +10,93 @@ document.addEventListener('DOMContentLoaded', function() {
     console.log('WebDesign Pro - JavaScript cargado correctamente');
     
     // Inicializar funcionalidades comunes
+    initHamburgerMenu();
     initNavigation();
     initScrollEffects();
     loadNews();
 });
+
+/**
+ * Inicializa el menú hamburguesa para móviles
+ */
+function initHamburgerMenu() {
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('nav-menu');
+    const navLinks = document.querySelectorAll('.nav-link');
+    
+    if (!hamburger || !navMenu) return;
+    
+    // Crear overlay para cerrar menú al hacer clic fuera
+    const overlay = document.createElement('div');
+    overlay.className = 'nav-overlay';
+    overlay.id = 'nav-overlay';
+    document.body.appendChild(overlay);
+    
+    // Toggle del menú hamburguesa
+    hamburger.addEventListener('click', function() {
+        toggleMobileMenu();
+    });
+    
+    // Cerrar menú al hacer clic en overlay
+    overlay.addEventListener('click', function() {
+        closeMobileMenu();
+    });
+    
+    // Cerrar menú al hacer clic en un enlace
+    navLinks.forEach(link => {
+        link.addEventListener('click', function() {
+            closeMobileMenu();
+        });
+    });
+    
+    // Cerrar menú con tecla Escape
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            closeMobileMenu();
+        }
+    });
+    
+    // Ajustar menú al cambiar tamaño de ventana
+    window.addEventListener('resize', function() {
+        if (window.innerWidth > 768) {
+            closeMobileMenu();
+        }
+    });
+}
+
+/**
+ * Abre/cierra el menú móvil
+ */
+function toggleMobileMenu() {
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('nav-menu');
+    const overlay = document.getElementById('nav-overlay');
+    
+    hamburger.classList.toggle('active');
+    navMenu.classList.toggle('active');
+    overlay.classList.toggle('active');
+    
+    // Prevenir scroll del body cuando el menú está abierto
+    if (navMenu.classList.contains('active')) {
+        document.body.style.overflow = 'hidden';
+    } else {
+        document.body.style.overflow = 'auto';
+    }
+}
+
+/**
+ * Cierra el menú móvil
+ */
+function closeMobileMenu() {
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('nav-menu');
+    const overlay = document.getElementById('nav-overlay');
+    
+    hamburger.classList.remove('active');
+    navMenu.classList.remove('active');
+    overlay.classList.remove('active');
+    document.body.style.overflow = 'auto';
+}
 
 /**
  * Inicializa la navegación y efectos del header
@@ -83,7 +166,69 @@ function initScrollEffects() {
 }
 
 /**
- * Carga las noticias desde el archivo JSON
+ * Datos de noticias de respaldo (para evitar problemas de CORS)
+ */
+const fallbackNews = {
+    "noticias": [
+        {
+            "id": 1,
+            "titulo": "Nuevas Tendencias en Diseño Web 2024",
+            "extracto": "Descubre las últimas tendencias en diseño web que marcarán el año 2024. Desde colores vibrantes hasta animaciones sutiles.",
+            "fecha": "2024-10-15",
+            "imagen": "https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=400&h=200&fit=crop&q=80",
+            "enlace": "#",
+            "categoria": "tendencias"
+        },
+        {
+            "id": 2,
+            "titulo": "La Importancia del SEO en E-commerce",
+            "extracto": "Aprende cómo optimizar tu tienda online para mejorar su posicionamiento en buscadores y aumentar las ventas.",
+            "fecha": "2024-10-08",
+            "imagen": "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=400&h=200&fit=crop&q=80",
+            "enlace": "#",
+            "categoria": "seo"
+        },
+        {
+            "id": 3,
+            "titulo": "Aplicaciones Web Progresivas: El Futuro es Hoy",
+            "extracto": "Las PWA están revolucionando la experiencia móvil. Conoce sus ventajas y cómo pueden beneficiar a tu negocio.",
+            "fecha": "2024-09-30",
+            "imagen": "https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=400&h=200&fit=crop&q=80",
+            "enlace": "#",
+            "categoria": "tecnologia"
+        },
+        {
+            "id": 4,
+            "titulo": "Consejos para Mejorar la Velocidad de tu Web",
+            "extracto": "La velocidad de carga es crucial para el éxito online. Te compartimos técnicas efectivas para optimizar tu sitio web.",
+            "fecha": "2024-09-22",
+            "imagen": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=200&fit=crop&q=80",
+            "enlace": "#",
+            "categoria": "rendimiento"
+        },
+        {
+            "id": 5,
+            "titulo": "Diseño Responsive: Más Importante que Nunca",
+            "extracto": "Con el aumento del tráfico móvil, tener un diseño adaptable es esencial. Exploramos las mejores prácticas actuales.",
+            "fecha": "2024-09-15",
+            "imagen": "https://images.unsplash.com/photo-1541462608143-67571c6738dd?w=400&h=200&fit=crop&q=80",
+            "enlace": "#",
+            "categoria": "diseño"
+        },
+        {
+            "id": 6,
+            "titulo": "Seguridad Web: Protege tu Sitio y tus Usuarios",
+            "extracto": "La ciberseguridad es fundamental en el desarrollo web. Conoce las medidas básicas para mantener tu sitio seguro.",
+            "fecha": "2024-09-10",
+            "imagen": "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=400&h=200&fit=crop&q=80",
+            "enlace": "#",
+            "categoria": "seguridad"
+        }
+    ]
+};
+
+/**
+ * Carga las noticias desde el archivo JSON o datos de respaldo
  */
 function loadNews() {
     const newsContainer = document.getElementById('news-container');
@@ -93,6 +238,7 @@ function loadNews() {
     
     // Simular una pequeña demora para mostrar el loading
     setTimeout(() => {
+        // Intentar cargar desde archivo JSON primero
         fetch('data/noticias.json')
             .then(response => {
                 if (!response.ok) {
@@ -101,11 +247,13 @@ function loadNews() {
                 return response.json();
             })
             .then(data => {
+                console.log('Noticias cargadas desde archivo JSON');
                 displayNews(data.noticias);
             })
             .catch(error => {
-                console.error('Error cargando noticias:', error);
-                showNewsError();
+                console.warn('No se pudo cargar noticias.json (probablemente por CORS), usando datos de respaldo:', error);
+                // Usar datos de respaldo si hay error de CORS
+                displayNews(fallbackNews.noticias);
             });
     }, 1000);
 }
@@ -337,5 +485,7 @@ window.WebDesignPro = {
     validateEmail,
     sanitizeHTML,
     formatDate,
-    handleImageError
+    handleImageError,
+    toggleMobileMenu,
+    closeMobileMenu
 };

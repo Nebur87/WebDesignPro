@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Menú Mobile - WebDesign Pro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header con navegación fija -->
+    <header id="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <!-- Logo -->
+                <div class="logo">
+                    <h1><i class="fas fa-code"></i> WebDesign Pro</h1>
+                </div>
+                
+                <!-- Botón hamburguesa -->
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                
+                <!-- Menú de navegación -->
+                <ul class="nav-menu" id="nav-menu">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link active">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="views/galeria.html" class="nav-link">Galería</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="views/presupuesto.html" class="nav-link">Presupuesto</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="views/contacto.html" class="nav-link">Contacto</a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Contenido de prueba -->
+    <main style="margin-top: 100px; padding: 2rem;">
+        <div class="container">
+            <h1>Test del Menú Hamburguesa</h1>
+            <p>Esta página es para probar el menú hamburguesa en dispositivos móviles.</p>
+            <p>Reduce el ancho de la ventana del navegador para ver el menú hamburguesa en acción.</p>
+            
+            <div style="margin-top: 2rem; padding: 1rem; background-color: #ecf0f1; border-radius: 8px;">
+                <h3>Instrucciones de prueba:</h3>
+                <ol>
+                    <li>Abre las herramientas de desarrollador (F12)</li>
+                    <li>Activa el modo responsive (Ctrl+Shift+M)</li>
+                    <li>Selecciona un dispositivo móvil o reduce el ancho a menos de 768px</li>
+                    <li>El menú hamburguesa debería aparecer en lugar del menú normal</li>
+                    <li>Haz clic en el botón hamburguesa para abrir/cerrar el menú</li>
+                </ol>
+            </div>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="js/index.js"></script>
+</body>
+</html>

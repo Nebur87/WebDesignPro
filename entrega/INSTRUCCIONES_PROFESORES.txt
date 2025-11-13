@@ -1,0 +1,55 @@
+INSTRUCCIONES PARA PROFESORES
+===============================
+
+Estimados Profesores,
+
+Para evaluar correctamente este proyecto, por favor sigan estos pasos:
+
+🔍 EVALUACIÓN RÁPIDA (2 minutos)
+================================
+
+1. Abrir "index.html" directamente en el navegador
+2. Navegar por todas las páginas usando el menú
+3. Probar el menú hamburguesa (F12 → responsive mode)
+4. Revisar formularios en "Presupuesto" y "Contacto"
+
+📱 PRUEBA RESPONSIVE
+====================
+
+1. Presionar F12 (herramientas de desarrollador)
+2. Presionar Ctrl+Shift+M (modo responsive)
+3. Seleccionar diferentes dispositivos
+4. Verificar que el menú hamburguesa aparece en móviles
+
+✅ FUNCIONALIDADES A EVALUAR
+=============================
+
+□ Navegación entre páginas
+□ Menú hamburguesa en móviles
+□ Formulario de presupuesto (cálculo automático)
+□ Formulario de contacto (validaciones)
+□ Galería con filtros
+□ Noticias en página principal
+□ Diseño responsive
+□ Efectos visuales
+
+⚠️  IMPORTANTE
+==============
+
+- El proyecto funciona SIN NECESIDAD DE SERVIDOR
+- No es necesario instalar nada adicional
+- Compatible con todos los navegadores modernos
+- Si hay algún problema, revisar la consola del navegador (F12)
+
+📞 CONTACTO
+===========
+
+Si hay algún problema técnico durante la evaluación:
+- Revisar que JavaScript esté habilitado
+- Probar en navegador diferente
+- Verificar conexión a internet (para imágenes externas)
+
+Gracias por su evaluación.
+
+Atentamente,
+Rubén Fernández
